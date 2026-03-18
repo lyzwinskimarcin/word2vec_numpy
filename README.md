@@ -1,49 +1,49 @@
 # Word2Vec NumPy Implementation
 
-Implementacja modelu Word2Vec (Skip-gram z Negative Sampling) napisana od podstaw w języku Python z wykorzystaniem biblioteki NumPy.
+A Word2Vec model implementation (Skip-gram with Negative Sampling) written from scratch in Python using the NumPy library.
 
-## Opis projektu
+## Project Description
 
-Projekt ten zawiera kompletną ścieżkę szkolenia modelu Word2Vec, obejmującą:
-- Wczytywanie i czyszczenie tekstu (tokenizacja, przycinanie rzadkich słów).
-- Subsampling częstych słów (np. "the", "a", "is") w celu poprawy jakości i szybkości uczenia.
-- Implementację architektury Skip-gram z Negative Sampling (SGNS) w czystym NumPy (wektoryzowane obliczenia).
-- Możliwość zapisu i wczytywania wyuczonych wag modelu oraz słownika.
-- Wyszukiwanie najbardziej podobnych słów za pomocą podobieństwa cosinusowego.
+This project includes a complete pipeline for training a Word2Vec model, covering:
+- Loading and cleaning text (tokenization, pruning rare words).
+- Subsampling frequent words (e.g., "the", "a", "is") to improve quality and training speed.
+- Implementation of the Skip-gram with Negative Sampling (SGNS) architecture in pure NumPy (vectorized computations).
+- Saving and loading trained model weights and vocabulary.
+- Finding the most similar words using cosine similarity.
 
-## Struktura plików
+## File Structure
 
-- `main.py` – główny skrypt uruchamiający proces uczenia i ewaluacji.
-- `config.yaml` – plik konfiguracyjny z parametrami modelu i ścieżkami.
-- `preprocessor.py` – moduł odpowiedzialny za wczytywanie tekstu, budowanie słownika i subsampling.
-- `embedder.py` – definicja modelu Word2Vec (przechowywanie wag, sigmoid).
-- `trainer.py` – pętla treningowa, implementacja Skip-gram i Negative Sampling.
-- `utils.py` – funkcje pomocnicze do zapisu danych, ładowania konfiguracji i obliczania podobieństwa.
-- `saved_model/` – katalog, w którym domyślnie zapisywane są wyuczone wagi (`weights.npz`) oraz słownik (`vocab.pkl`).
+- `main.py` – the main script to run the training and evaluation process.
+- `config.yaml` – configuration file with model parameters and paths.
+- `preprocessor.py` – module responsible for text loading, vocabulary building, and subsampling.
+- `embedder.py` – Word2Vec model definition (weight storage, sigmoid).
+- `trainer.py` – training loop, Skip-gram and Negative Sampling implementation.
+- `utils.py` – utility functions for saving data, loading configuration, and calculating similarity.
+- `saved_model/` – directory where trained weights (`weights.npz`) and vocabulary (`vocab.pkl`) are saved by default.
 
-## Wymagania
+## Requirements
 
-Do uruchomienia projektu wymagane są następujące biblioteki:
+The following libraries are required to run the project:
 - `numpy`
 - `pyyaml`
 
-Można je zainstalować za pomocą:
+You can install them using:
 ```bash
 pip install numpy pyyaml
 ```
 
-## Konfiguracja
+## Configuration
 
-Parametry treningu można dostosować w pliku `config.yaml`:
-- `data`: ścieżka do zbioru danych i maksymalna liczba tokenów.
-- `preprocessing`: minimalna liczba wystąpień słowa (`min_count`) oraz parametr subsamplingu (`subsample_t`).
-- `training`: wymiar osadzeń (`embedding_dim`), wielkość okna kontekstowego (`window_size`), liczba negatywnych próbek (`n_negative_samples`), współczynnik uczenia (`lr`) oraz liczba epok.
-- `model`: katalog zapisu wyników.
+Training parameters can be adjusted in the `config.yaml` file:
+- `data`: path to the dataset and maximum number of tokens.
+- `preprocessing`: minimum word count (`min_count`) and subsampling parameter (`subsample_t`).
+- `training`: embedding dimension (`embedding_dim`), context window size (`window_size`), number of negative samples (`n_negative_samples`), learning rate (`lr`), and number of epochs.
+- `model`: directory for saving results.
 
-## Uruchomienie
+## Running the Project
 
-Aby rozpocząć trenowanie modelu, należy uruchomić skrypt `main.py`:
+To start training the model, run the `main.py` script:
 ```bash
 python main.py
 ```
-Po zakończeniu treningu model zostanie zapisany, a w konsoli wyświetlą się przykładowe słowa wraz z ich najbardziej podobnymi odpowiednikami ze słownika.
+After training is complete, the model will be saved, and the console will display example words along with their most similar counterparts from the vocabulary.
